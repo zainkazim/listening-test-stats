@@ -1,0 +1,6 @@
+# real or synthetic data, and every output, stay local
+00_data/
+0[1-9]_*/
+1[0-9]_*/
+__pycache__/
+*.pyc

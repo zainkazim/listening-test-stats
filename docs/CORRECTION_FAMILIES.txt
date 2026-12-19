@@ -1,0 +1,44 @@
+Correction families (Bonferroni-Holm), fixed 18 Oct 2026 after the first results were known and before the refresh run.
+
+Background: decided after the first results were known (see README, "Changes decided after inspecting results").
+Earlier outputs are kept in _superseded_20261018b_before_families\.
+
+Terms
+  scope: one question, split by signal where the signal rule of step 03 detected a difference
+         (Q1, Q2, Q5 both signals; Q3 and Q4 speech and sax) = 7 scopes; Q1..Q4 = 6 scopes, Q5 = 1 scope.
+  room conditions: C1 measured, C2..C5 RT conditions. C6 (direct sound) is an anchor, never in a C1..C5 family.
+  Q5 (Liking): in the room-condition families (A to H, K) Q5 forms its own family, separate from Q1..Q4.
+  Two families include Q5 together with Q1..Q4, as run: I (signal and drums, Holm over the 5 questions; it
+  decides the scopes) and J (C6 anchor, Holm over the 7 scopes). Wording corrected 20 Oct 2026; no rerun.
+
+Family                                   Tests in one family                         Holm over   Claims it covers
+---------------------------------------  ------------------------------------------  ----------  ------------------------------------------
+A  Ordinal model, overall interaction    one LR test per scope, Q1..Q4               6           groups change differently across C1..C5
+   (16)                                  Q5                                          1 (alone)
+B  Ordinal model contrasts (16)          C2..C5 vs C1, inside a scope detected in A  4           at which tested condition
+C  Binary models (17), per cut point     one LR test per scope, Q1..Q4               6           same as A at one border of the scale
+                                         Q5                                          1 (alone)
+   Binary contrasts                      C2..C5 vs C1, inside a scope detected in C  4
+D  Change from own C1, between groups    C2..C5, one scope                           4           change differs between groups at one condition
+   (12)                                  across scopes: Q1..Q4                       24          stricter view, same claim
+                                         across scopes: Q5                           4
+E  Inside each headphone (04)            Friedman over C1..C5                        none        gate only, as in Schneiderwind 2026
+                                         Wilcoxon C2..C5 vs C1, one scope + group    4           where a drop is detected among the tested conditions
+F  Level between groups (05)             C1..C5, one scope                           5           level differs at one condition
+                                         across scopes: Q1..Q4 / Q5                  30 / 5      stricter view, same claim
+G  Fisher, YES side (06)                 C1..C5, one scope and rule                  5           share of listeners above 3.5 differs
+H  Equivalence (07)                      TOST C2..C5, one scope + group              4           change lies inside +-0.5 (closeness, see 07)
+I  Signal and drums (03)                 the 5 questions of one comparison type      5           unchanged
+J  C6 anchor                             C6 vs C1 inside a group: 7 scopes           7           anchor claims only
+                                         C6 between groups (level, change, Fisher):  7
+                                         7 scopes
+K  Subgroup refits (09..11)              as F inside the subgroup                    5           unchanged rule, C1..C5
+Leave-one-out (15): F and D repeated without each listener; records only.
+
+Not estimable (binary models, C): a scope whose fit does not converge or shows separation (|estimate| > 10 or
+SE > 5) stays in its family with p = 1. The family size stays 6, fixed before the data, and the scope is reported as
+"not estimable", never as "not detected". (Changed from the first step 17 run, where such scopes were left out and
+the family shrank; that run is kept in _superseded_20261018b_before_families.)
+
+Difference claims come only from difference tests (B, D, E, F, G with their Holm p). A 90 % equivalence interval
+that excludes zero is never used as evidence of a difference.

@@ -1,0 +1,100 @@
+Where each test comes from, and what is our own choice
+
+A cited study shows that a test was used on similar rating data in this research line. It does not make our
+use correct by itself: each test still has to fit our data (independent units, paired or not), and every
+adaptation below is our decision and must be stated as ours.
+
+Shapiro-Wilk normality check (02_shapiro)
+  Used by: Richter 2023; Llado 2022, before choosing rank tests.
+  Ours: run on listener means, every scope x headphone x condition cell (84 cells).
+
+Friedman, then Wilcoxon signed rank vs the reference, Bonferroni-Holm (04_friedman_wilcoxon)
+  Used by: Schneiderwind 2026, room conditions vs the measured BRIRs, signal types pooled.
+  Not stated in the paper: whether ratings were averaged per listener first.
+  Ours: one mean per listener and condition; Q3 and Q4 split by signal (step 2 result); Holm family = 5
+  comparisons per question, headphone and signal.
+
+Wilcoxon signed rank for signal and drums before pooling (03_signal_drums)
+  Used by: Schneiderwind 2026 tested signal type and the real side loudspeaker this way.
+  Ours: per listener means; all 36 and inside each headphone; Holm over 5 questions.
+
+Fisher exact test (06_fisher, supporting view only)
+  Used by: Werner 2016, 2017 and Goetz 2016, on yes/no externalization judgments counted over trials, with odds
+  ratios and binomial confidence intervals.
+  Ours: the six point ratings are turned into yes/no by our threshold (listener mean > 3.5; check with >= 3.5),
+  counted once per listener (18 vs 18), Holm over the 6 conditions.
+
+Two group Kruskal-Wallis (05_kruskal; 03_signal_drums B; 08_spearman group comparison; 09 to 11 refits)
+  Used by: Richter 2023, expert vs non-expert listeners per condition and speech vs music, on the ratings; the
+  thesis does not describe averaging per listener; no multiple test correction is described for those tables.
+  Ours: on listener means; Holm added; also applied to per listener signal and drum differences and in
+  subgroup refits. Its use on each listener's change from their own C1 is ours and is reported as exploratory
+  only (12_exploratory_change).
+
+TOST equivalence, interval +-0.5 scale points (07_tost)
+  Used by: Schneiderwind 2026, for one condition (synthesized original RT) against the reference; the paper does
+  not state a correction or which TOST variant.
+  Ours: four RT conditions (C2..C5) per scope and headphone; paired t TOST with Holm over 4; rank based TOST as a check.
+  The "tolerant" rule (Q3 differs while Q4 is equivalent) is our operationalization of the Chapter 4 definition.
+
+Spearman correlation between the questions (08_spearman)
+  Used by: Schneiderwind 2026, "mean Spearman's rho" between attributes.
+  Ours: rho per listener over the 24 trials, then the mean per headphone (our reading of "mean").
+
+Not from any cited study, stated as a limitation: no omnibus headphone x room test (none in the approved set
+for non-normal data); the analysis locates differences condition by condition instead.
+
+Subgroup refits (09_experience, 10_gender, 11_age_height): the 05_kruskal comparison repeated inside
+subgroups for every scope; the age and height median split is our choice; Richter 2023 compared expert and
+non-expert listeners, which is the source for the experienced vs inexperienced comparison.
+
+Room vs source comparison (13_room_vs_source): EXPLORATORY. Wilcoxon signed rank as used by Schneiderwind 2026;
+the room and source averages and the comparison itself are our construction, not in any cited study.
+
+Omnibus headphone x room test: options checked 18 Oct 2026 (outside the approved paper set; none adopted)
+  Supervisor guidance: use an omnibus model only if really needed, and only after everything possible has been
+  done the proper way (condition by condition). Nothing below is forced into the analysis.
+
+  Mixed ANOVA (headphone between, room condition within, listener repeated)
+    What it does: one F test of the interaction, treating the 1 to 6 ratings as metric (equal steps).
+    Why it does not fit here:
+    - Assumes normal residuals and equal variances; Shapiro-Wilk rejected normality in 35 of 84 cells (02_shapiro).
+    - Richter 2023 (priority reference, in the set) rejected ANOVA for exactly this reason (normality, Levene) and
+      used Kruskal-Wallis instead; using ANOVA would contradict that source.
+    - Liddell and Kruschke 2018 show that metric models on ordinal ratings can give false alarms, misses and even
+      inverted effects, also for interactions; averaging items does not remove this.
+    - Brimijoin 2013 (in the set) used multi-way ANOVA, but on proportions of trials externalized, not on a rating
+      scale, so it is not a precedent for our data.
+
+  Aligned rank transform, ART (Wobbrock et al. 2011; contrasts ART-C, Elkin et al. 2021; R package ARTool)
+    What it does: for each effect separately, the other effects are subtracted from every observation
+    (alignment), the residual plus the effect of interest is ranked, and an ordinary ANOVA is run on those ranks.
+    For the interaction both main effects are removed first. Mixed designs via a listener random effect.
+    How it would be used: per scope, headphone (2, between) x room condition (within), interaction F as omnibus,
+    follow-up with ART-C and Holm.
+    Why it does not fit here:
+    - Lupsen 2017: for discrete variables ART type I error rises far above 5 %, more so with fewer distinct values
+      and larger cells; recommends not using ART when mean cell frequency exceeds 10. Ours: six-point scale,
+      18 listeners per cell.
+    - Tsandilas and Casiez (JoVI, under review at time of reading): ART fails for Likert-type data with 5, 7 and
+      11 levels, in between, within and mixed designs; interactions are where it produces false results; they
+      advise against using it and recommend INT or parametric / ordinal models.
+    - The interaction is the very test we would want from it, so its main weakness hits our main use.
+    Precedent in this research line (found 18 Oct in research papers and key prog\Nils, not in the report bib):
+    Starz et al. 2026, Acta Acustica 10, 29 (room divergence, doi 10.1051/aacus/2026024) used ART ANOVA
+    (Wobbrock 2011) for rating attributes, because Friedman is limited to one factor, with emmeans and Holm post
+    hoc; for the categorical attributes externalization and plausibility they fitted binomial generalized linear
+    models (McCullagh and Nelder). So ART is used in the field; the discrete data critiques above still apply to
+    our six point listener ratings.
+
+  Closest fitting rank based option, recorded only: Brunner ANOVA-type statistic for one between and one repeated
+  factor (F1-LD-F1; Brunner, Domhof and Langer 2002; R package nparLD, Noguchi et al. 2012). Rank based, handles
+  ties. Caveat: Tsandilas and Casiez report its performance about equal to a simple rank transform and, in their
+  example, a low interaction p that an ordinal model did not support. The critics recommend ordinal models
+  (ordered probit / cumulative link), which lie outside the approved set. Decision left to me and my supervisor.
+
+Fisher exact with the 3.5 threshold (06_fisher): KEPT (my decision, 18 Oct). It is part of the research path:
+  it was the first main test chosen (17 Oct, Werner / Goetz line) and became the supporting view once the
+  Richter style Kruskal-Wallis was adopted as the between-group test; its threshold is our construction, and its
+  extra cells (Q3 sax RT 0.6, Q4 speech RT 1.8; and different cells under >= 3.5) are reported with that
+  limitation and set against the Kruskal-Wallis result, which does not detect them.
