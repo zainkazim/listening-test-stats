@@ -2,6 +2,20 @@
 
 This is the statistical analysis pipeline from my M.Sc. thesis, *Investigating the Influence of Headphone Transparency on Perceptual Mismatch in Audio Augmented Reality* (TU Ilmenau, 2026).
 
+## At a glance
+
+```mermaid
+flowchart LR
+  G[make_synthetic_data.py] --> D[Made-up ratings]
+  D --> R[run_all.py]
+  R --> P[Python tests]
+  R --> M[R models, if R is installed]
+  P --> O[Tables and figures]
+  M --> O
+```
+
+**Quick start:** run `make_synthetic_data.py`, then `run_all.py`. Setup: [Running it](#running-it).
+
 ## The study
 - **Question:** in audio augmented reality, a virtual source is played over headphones in a real room. When the virtual reverberation doesn't match the room, does it matter whether the headphones are open or closed?
 - **Listeners:** 36 in a between-groups design: 18 with open headphones, 18 with closed headphones (DT770). They sat in a real seminar room with head tracking.
