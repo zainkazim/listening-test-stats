@@ -14,7 +14,7 @@ flowchart LR
   M --> O
 ```
 
-**Quick start:** run `make_synthetic_data.py`, then `run_all.py`. Setup: [Running it](#running-it).
+**Quick start:** run `make_synthetic_data.py`, then `run_all.py`. Setup: open “Running it” below.
 
 ## The study
 - **Question:** in audio augmented reality, a virtual source is played over headphones in a real room. When the virtual reverberation doesn't match the room, does it matter whether the headphones are open or closed?
@@ -25,7 +25,8 @@ flowchart LR
 - **Size:** 36 listeners × 24 trials × 5 questions = 4,320 ratings.
 - **Main finding:** at long reverberation times, the closed-headphone group gave fewer high ratings for room match. The two headphones also differed in equalization and gain, so the difference can't be attributed to transparency alone.
 
-## Analysis design
+<details><summary><b>Analysis design</b></summary>
+
 - **Unit of analysis:** one mean per listener and condition, so trials from the same person are never treated as independent.
 - **Rank-based tests:** the ratings are on an ordered 1–6 scale, so the tests are rank-based (Shapiro–Wilk rejected normality of the listener means in 35 of 84 cells, which agrees with that choice), with Bonferroni–Holm correction in fixed families (`docs/CORRECTION_FAMILIES.txt`).
 - **Ordinal mixed models:** cumulative link mixed models (R `ordinal`) test the overall headphone × room interaction, which per-condition tests can't answer.
@@ -48,7 +49,10 @@ flowchart LR
 | s14 (R) | mixed logistic models at 3 cut points | the same question without the proportional-odds assumption |
 | s15, s17 (R) | diagnostics and secondary tests | model vs change-score cells; signal and distractor effects |
 
-## Running it
+</details>
+
+<details><summary><b>Running it</b></summary>
+
 The real ratings and participant details are personal data, so they aren't in this repository. A generator writes made-up data in the same format:
 ```
 pip install numpy pandas scipy statsmodels matplotlib
@@ -56,6 +60,8 @@ python make_synthetic_data.py
 python run_all.py        # Python steps; the R steps run too if Rscript is installed (packages: ordinal, lme4)
 ```
 Results from the made-up data mean nothing; they only show that the pipeline runs end to end.
+
+</details>
 
 ## Copyright
 © 2026 Zain Ali. All rights reserved. The code is shared so it can be read. No license is granted to copy, modify or reuse it without written permission.
